@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GATO DE OURO LIVE ANALYTICS</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090909;
+  color: #eee;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #111;
+  border-bottom: 1px solid #a77c24;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: #e6bd59;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.logo span {
+  display: block;
+  color: #aaa;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 5px;
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+h1 {
+  color: #e6bd59;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 30px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 22px;
+}
+
+.card h3 {
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.number {
+  color: #e6bd59;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.section {
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 22px;
+}
+
+.section h2 {
+  color: #e6bd59;
+  margin-bottom: 18px;
+  font-size: 19px;
+}
+
+input {
+  width: 100%;
+  background: #080808;
+  border: 1px solid #66501e;
+  padding: 14px;
+  color: white;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+button {
+  background: linear-gradient(135deg, #f0d078, #a8791d);
+  color: #111;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: .85;
+}
+
+.result {
+  color: #aaa;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.menu a {
+  color: #e6bd59;
+  text-decoration: none;
+  border: 1px solid #443719;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.menu a:hover {
+  background: #29200e;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  border-top: 1px solid #333;
+  font-size: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    🐈‍⬛ GATO DE OURO
+    <span>LIVE ANALYTICS</span>
+  </div>
+  <div style="color:#e6bd59;font-size:12px">
+    CENTRAL DE ANÁLISE
+  </div>
+</header>
+
+<main>
+
+  <h1>Painel de Controle</h1>
+  <p class="subtitle">
+    Bem-vindo ao GATO DE OURO LIVE ANALYTICS.
+    Sua central de acompanhamento de TikTok LIVE.
+  </p>
+
+  <nav class="menu">
+    <a href="#painel">Painel</a>
+    <a href="#pesquisa">Pesquisar perfil</a>
+    <a href="#audiencia">Audiência</a>
+    <a href="#relatorios">Relatórios</a>
+  </nav>
+
+  <div class="stats" id="painel">
+
+    <div class="card">
+      <h3>PERFIS CADASTRADOS</h3>
+      <div class="number">00</div>
+    </div>
+
+    <div class="card">
+      <h3>LIVES ACOMPANHADAS</h3>
+      <div class="number">00</div>
+    </div>
+
+    <div class="card">
+      <h3>MOEDAS REGISTRADAS</h3>
+      <div class="number">00</div>
+    </div>
+
+    <div class="card">
+      <h3>ESPECTADORES NÃO IDENTIFICADOS</h3>
+      <div class="number">--</div>
+    </div>
+
+  </div>
+
+  <section class="section" id="pesquisa">
+    <h2>🔎 Pesquisa de perfil</h2>
+
+    <p style="color:#aaa;font-size:13px;margin-bottom:15px">
+      Digite o nome de usuário para iniciar uma pesquisa.
+    </p>
+
+    <input
+      type="text"
+      id="perfil"
+      placeholder="Digite o @ do perfil TikTok"
+    >
+
+    <button onclick="pesquisar()">
+      PESQUISAR PERFIL
+    </button>
+
+    <div class="result" id="resultado">
+      Aguardando pesquisa...
+    </div>
+  </section>
+
+  <section class="section" id="audiencia">
+    <h2>👁 Monitoramento de audiência</h2>
+    <p style="color:#aaa;font-size:14px">
+      Área destinada ao acompanhamento de espectadores,
+      entradas, interações e perfis identificados.
+    </p>
+    <p style="color:#d6b45d;font-size:13px;margin-top:15px">
+      Espectadores não identificados: aguardando integração de dados.
+    </p>
+  </section>
+
+  <section class="section" id="relatorios">
+    <h2>📊 Relatórios e histórico</h2>
+    <p style="color:#aaa;font-size:14px">
+      Aqui serão organizados os históricos de pesquisas,
+      desempenho das LIVES, batalhas e estatísticas dos perfis.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  GATO DE OURO LIVE ANALYTICS © 2026
+  <br><br>
+  Sistema em desenvolvimento
+</footer>
+
+<script>
+function pesquisar() {
+  const perfil = document.getElementById("perfil").value.trim();
+  const resultado = document.getElementById("resultado");
+
+  if (!perfil) {
+    resultado.textContent = "Digite um nome de usuário.";
+    return;
+  }
+
+  resultado.textContent =
+    "Perfil @" + perfil.replace(/^@/, "") +
+    " recebido. A integração de pesquisa será configurada na próxima etapa.";
+}
+</script>
+
+</body>
+</html>
